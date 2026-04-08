@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة مهامي المزهرة 🌸</title>
+    <style>
+        body {
+            font-family: 'Kalam', cursive, sans-serif;
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Cg fill-rule="evenodd"%3E%3Cg fill="%23ec407a" fill-opacity="0.1"%3E%3Cpath d="M3 1c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM3 31c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM33 1c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM33 31c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM63 1c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM63 31c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM93 1c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zM93 31c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"%3E%3C/path%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+            background-size: 100px 100px;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            border: 3px dashed #f48fb1;
+        }
+        h2 {
+            text-align: center;
+            color: #ad1457;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        h2::before, h2::after {
+            content: " 🌸 ";
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 15px;
+            border: 2px solid #f8bbd0;
+            border-radius: 15px;
+            font-size: 16px;
+            color: #ad1457;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: 'Kalam', cursive, sans-serif;
+        }
+        input[type="text"]:focus {
+            border-color: #f06292;
+        }
+        button#add-btn {
+            padding: 15px 25px;
+            background-color: #f06292;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: background-color 0.3s;
+            font-family: 'Kalam', cursive, sans-serif;
+        }
+        button#add-btn:hover {
+            background-color: #ec407a;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            background-color: #fce4ec;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ad1457;
+            border-left: 5px solid #f48fb1;
+            transition: transform 0.2s;
+            position: relative;
+        }
+        li:hover {
+            transform: translateX(5px);
+        }
+        li.completed {
+            text-decoration: line-through;
+            opacity: 0.7;
+            background-color: #f8bbd0;
+        }
+        .li-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        li button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #ad1457;
+            padding: 5px;
+            transition: color 0.2s;
+        }
+        li button.check-btn:hover { color: #4caf50; }
+        li button.delete-btn:hover { color: #f44336; }
+        
+        li::before {
+            content: "✿";
+            margin-left: 10px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h2>قائمة مهامي</h2>
+        <div class="input-group">
+            <input type="text" id="task-input" placeholder="أضيفي مهمة جديدة هنا...">
+            <button id="add-btn">إضافة</button>
+        </div>
+        <ul id="task-list"></ul>
+    </div>
+    
+    <script>
+        const taskInput = document.getElementById('task-input');
+        const addBtn = document.getElementById('add-btn');
+        const taskList = document.getElementById('task-list');
+
+        function addTask() {
+            const taskText = taskInput.value.trim();
+            if (taskText === '') return;
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${taskText}</span>
+                <div class="li-buttons">
+                    <button class="check-btn" title="إنجاز المهمة">✓</button>
+                    <button class="delete-btn" title="حذف المهمة">✕</button>
+                </div>
+            `;
+            
+            // إضافة الوظائف للأزرار
+            li.querySelector('.check-btn').addEventListener('click', toggleComplete);
+            li.querySelector('.delete-btn').addEventListener('click', deleteTask);
+
+            taskList.appendChild(li);
+            taskInput.value = '';
+            taskInput.focus();
+        }
+
+        function toggleComplete(e) {
+            const li = e.target.closest('li');
+            li.classList.toggle('completed');
+        }
+
+        function deleteTask(e) {
+            e.target.closest('li').remove();
+        }
+
+        // إضافة مهمة بالضغط على زر الإضافة
+        addBtn.addEventListener('click', addTask);
+        
+        // إضافة مهمة بالضغط على Enter
+        taskInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        // التركيز على حقل الإدخال عند تحميل الصفحة
+        taskInput.focus();
+    </script>
+</body>
+</html>
